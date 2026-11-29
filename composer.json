@@ -3,7 +3,6 @@
   "type": "silverstripe-recipe",
   "description": "Core modules for Silverstripe CMS",
   "require": {
-    "php": "^8.3",
     "bigfork/silverstripe-grouped-cms-menu-fork": "dev-master",
     "paragonie/constant_time_encoding": "^2 || ^3",
     "silverstripe/htmleditor-tinymce": "^1.0",
@@ -61,6 +60,8 @@
     "sunnysideup/dataobjectsorter": "dev-main",
     "lekoala/silverstripe-encrypt": "encrypt key data",
     "silverleague/ideannotator": "",
+    "sunnysideup/model-admin-many-tabs": "5.x-dev",
+    "sunnysideup/webpack_requirements_backend": "5.x-dev",
     "symbiote/silverstripe-gridfieldextensions": "Extends SilverStripe's GridField with additional features, such as sortable rows and inline editing.",
     "undefinedoffset/silverstripe-nocaptcha": "*",
     "undefinedoffset/sortablegridfield": "*",
@@ -105,10 +106,8 @@
     "silverstripe/elemental-bannerblock": "Adds a banner block to the Elemental suite, for creating eye-catching hero sections.",
     "silverstripe/elemental-fileblock": "Introduces a file block to Elemental, allowing files to be easily embedded within content.",
     "silverstripe/mimevalidator": "Enhances file upload security by validating the MIME type of uploaded files.",
-    "silverstripe/securityreport": "Generates security reports for SilverStripe, highlighting potential vulnerabilities.",
     "silverstripe/sharedraftcontent": "Allows SilverStripe content authors to share draft content with non-CMS users for feedback.",
     "silverstripe/sitewidecontent-report": "Provides a report of all content across a SilverStripe site, aiding in content management.",
-    "silverstripe/spamprotection": "Integrates spam protection mechanisms into SilverStripe forms.",
     "silverstripe/theme-colorpicker": "Adds a color picker to the SilverStripe CMS, allowing for customizable color schemes.",
     "silverstripe/theme-fontpicker": "Introduces a font picker to the SilverStripe CMS for easy typography customization.",
     "silverstripe/userforms": "Enables the creation of custom forms through the SilverStripe CMS, supporting a range of field types.",
@@ -120,7 +119,6 @@
     "tractorcow/silverstripe-colorpicker": "A color picker field for SilverStripe, allowing for enhanced content customization.",
     "tractorcow/silverstripe-fluent": "Adds multilingual support to SilverStripe, enabling content to be authored in multiple languages.",
     "unclecheese/display-logic": "Enables conditional display logic for fields in the SilverStripe CMS, improving user experience.",
-    "wilr/silverstripe-googlesitemaps": "Automatically generates Google sitemaps for SilverStripe sites, improving SEO.",
     "zaita/sdlt-framework": "A security development lifecycle toolkit for SilverStripe, aiding in secure application development.",
     "zaita/sdlt-theme": "A theme for the SDLT framework, providing a consistent user interface for security-related tasks.",
     "pstaender/silverstripe-redis-cache": "Integrates Redis caching into SilverStripe for improved performance and scalability.",
@@ -164,7 +162,6 @@
       "url": "git@github.com:sunnysideup/silverstripe-sentry.git"
     }
   ],
-
   "config": {
     "allow-plugins": {
       "php-http/discovery": true,

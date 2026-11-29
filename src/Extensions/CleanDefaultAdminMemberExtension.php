@@ -13,7 +13,7 @@ use Sunnysideup\CoreModules\Tasks\Security;
  */
 class CleanDefaultAdminMemberExtension extends Extension
 {
-    public function requireDefaultRecords()
+    public function onRequireDefaultRecords()
     {
         Security::flush(true);
     }
