@@ -4,7 +4,7 @@
   "description": "Core modules for Silverstripe CMS",
   "require": {
     "php": ">8.3",
-    "bigfork/silverstripe-grouped-cms-menu-fork": "dev-master",
+    "bigfork/silverstripe-grouped-cms-menu-fork": "*",
     "paragonie/constant_time_encoding": "^2 || ^3",
     "silverstripe/htmleditor-tinymce": "^1.0",
     "silverstripe/hybridsessions": "^4.0",
@@ -164,7 +164,6 @@
       "url": "git@github.com:sunnysideup/silverstripe-sentry.git"
     }
   ],
-
   "config": {
     "allow-plugins": {
       "php-http/discovery": true,
