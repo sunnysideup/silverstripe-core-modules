@@ -44,7 +44,7 @@ if (Director::isDev()) {
                 Make sure to complete MFA Settings - add a SS_MFA_SECRET_KEY to your .env file'
         );
     }
-    if (class_exists('SilverStripe\HybridSessions\HybridSession')) {
+    if (class_exists(HybridSession::class)) {
         if (!Environment::getEnv('SS_SESSION_KEY')) {
             user_error('
                 Make sure to complete HybridSession
