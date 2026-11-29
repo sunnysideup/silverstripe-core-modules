@@ -25,11 +25,11 @@ if (Director::isDev()) {
                 if ($realIp) {
                     $ips[] = $realIp;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // ignore: we still have REMOTE_ADDR
             }
         }
-        $allowed = array_filter(array_map('trim', array_merge(explode(',', (string) Environment::getEnv('SS_ALLOW_AS_DEV_SITE')), ['127.0.0.1', '::1'])));
+        $allowed = array_filter(array_map(trim(...), array_merge(explode(',', (string) Environment::getEnv('SS_ALLOW_AS_DEV_SITE')), ['127.0.0.1', '::1'])));
         if (array_intersect($ips, $allowed) === []) {
             die('Site under urgent maintenance. Please come back soon.');
         }
@@ -37,7 +37,7 @@ if (Director::isDev()) {
     }
 
     unset($devSetting, $allowAnyoneInDev);
-} elseif (isset($_GET['REQUEST_URI']) && 0 === strpos($_SERVER['REQUEST_URI'], '/dev/') || Environment::isCli()) {
+} elseif (isset($_GET['REQUEST_URI']) && str_starts_with($_SERVER['REQUEST_URI'], '/dev/') || Environment::isCli()) {
     if (! Environment::getEnv('SS_MFA_SECRET_KEY')) {
         user_error(
             '

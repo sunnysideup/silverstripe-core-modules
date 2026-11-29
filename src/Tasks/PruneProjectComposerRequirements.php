@@ -2,6 +2,9 @@
 
 namespace Sunnysideup\CoreModules\Tasks;
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
@@ -12,11 +15,11 @@ use SilverStripe\ORM\DB;
 
 class PruneProjectComposerRequirements extends BuildTask implements Flushable
 {
-    protected $title = 'Prune Project Composer Requirements';
+    protected string $title = 'Prune Project Composer Requirements';
 
-    protected $description = 'Removes all requirements from the core that are also required by vendor packages.';
+    protected static string $description = 'Removes all requirements from the core that are also required by vendor packages.';
 
-    private static $segment = 'prune-project-composer-requirements';
+    protected static string $commandName = 'prune-project-composer-requirements';
 
     private static $run_on_flush = true;
 
@@ -44,30 +47,28 @@ class PruneProjectComposerRequirements extends BuildTask implements Flushable
         'php',
     ];
 
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         if ($request) {
             if (! Director::is_cli()) {
-                echo 'This task can only be run on the command line.';
+                $output->writeln('This task can only be run on the command line.');
 
                 return;
             }
         }
-
         if (Director::isLive()) {
             echo 'This task can not be run on a live site.' . PHP_EOL;
 
             return;
         }
-
         // Base folder containing composer.json and vendor directory
         $baseFolder = Director::baseFolder();
-
         try {
             $this->removeUnusedPackages($baseFolder);
         } catch (RuntimeException $runtimeException) {
             echo 'Error: ' . $runtimeException->getMessage() . PHP_EOL;
         }
+        return Command::SUCCESS;
     }
 
     protected function removeUnusedPackages(string $basePath): void
