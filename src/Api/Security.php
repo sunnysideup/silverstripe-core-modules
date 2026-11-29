@@ -95,16 +95,11 @@ class Security implements Flushable
     }
 
     /**
-     * The client's IP, normalised (handles X-Forwarded-For comma chains).
+     * The client's IP. Only REMOTE_ADDR is trusted: X-Forwarded-For can be set by any visitor.
      */
     private static function get_client_ip(): string
     {
-        $ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
-        if (str_contains((string) $ip, ',')) {
-            $ip = explode(',', (string) $ip)[0];
-        }
-
-        return trim((string) $ip);
+        return trim((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
     }
 
     /**
