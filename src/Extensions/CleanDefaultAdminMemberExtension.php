@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\CoreModules\Extensions;
 
 use SilverStripe\Core\Extension;
@@ -11,7 +13,7 @@ use Sunnysideup\CoreModules\Tasks\Security;
  */
 class CleanDefaultAdminMemberExtension extends Extension
 {
-    public function requireDefaultRecords()
+    public function onRequireDefaultRecords()
     {
         Security::flush(true);
     }

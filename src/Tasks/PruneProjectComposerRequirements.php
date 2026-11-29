@@ -76,7 +76,7 @@ class PruneProjectComposerRequirements extends BuildTask implements Flushable
             $messages = static::create()->pruneComposerJson(Director::baseFolder());
             foreach ($messages as $message) {
                 // only log changes, not "nothing to do".
-                if (strpos($message, 'Removing ') === 0) {
+                if (str_starts_with($message, 'Removing ')) {
                     Injector::inst()->get(LoggerInterface::class)->info('PruneProjectComposerRequirements: ' . $message);
                 }
             }
@@ -205,8 +205,8 @@ class PruneProjectComposerRequirements extends BuildTask implements Flushable
     {
         return in_array($package, $skip, true)
             || $package === 'php'
-            || strpos($package, 'ext-') === 0
-            || strpos($package, 'lib-') === 0;
+            || str_starts_with($package, 'ext-')
+            || str_starts_with($package, 'lib-');
     }
 
     /**
