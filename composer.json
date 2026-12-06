@@ -22,6 +22,7 @@
     "sunnysideup/cms-niceties": "dev-main",
     "sunnysideup/cms_edit_link_field": "dev-main",
     "sunnysideup/dashboard-welcome-quicklinks": "dev-main",
+    "sunnysideup/database-migrations": "dev-main",
     "sunnysideup/dataintegritytests": "dev-main",
     "sunnysideup/duplicate-urlsegments": "dev-main",
     "sunnysideup/email_address_database_field": "dev-main",
