@@ -55,11 +55,10 @@
     "sunnysideup/dataobjectsorter": "dev-main",
     "sunnysideup/model-admin-many-tabs": "5.x-dev",
     "sunnysideup/webpack_requirements_backend": "5.x-dev",
-    "lekoala/silverstripe-encrypt": "encrypt key data",
+    "lekoala/silverstripe-encrypt": "^5.0",
     "bramdeleeuw/silverstripe-schema": "dev-main"
   },
   "require-dev": {
-    "sunnysideup/test-email": "is email working?  Why not test it?",
     "sunnysideup/core-modules-dev": "dev-main"
   },
   "suggest": {
