@@ -53,8 +53,8 @@
     "sunnysideup/silverstripe-garbage-collector": "dev-main",
     "sunnysideup/silverstripe-unused-file-report": "dev-main",
     "sunnysideup/dataobjectsorter": "dev-main",
-    "sunnysideup/model-admin-many-tabs": "5.x-dev",
-    "sunnysideup/webpack_requirements_backend": "5.x-dev",
+    "sunnysideup/model-admin-many-tabs": "dev-main",
+    "sunnysideup/webpack_requirements_backend": "dev-main",
     "lekoala/silverstripe-encrypt": "^5.0",
     "bramdeleeuw/silverstripe-schema": "dev-main"
   },
