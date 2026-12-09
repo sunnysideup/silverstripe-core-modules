@@ -56,7 +56,7 @@
     "sunnysideup/model-admin-many-tabs": "dev-main",
     "sunnysideup/webpack_requirements_backend": "dev-main",
     "lekoala/silverstripe-encrypt": "^5.0",
-    "bramdeleeuw/silverstripe-schema": "dev-main"
+    "sunnysideup/silverstripe-schema": "dev-main"
   },
   "require-dev": {
     "sunnysideup/core-modules-dev": "dev-main"
