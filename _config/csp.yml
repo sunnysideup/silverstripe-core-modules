@@ -47,9 +47,6 @@ Firesphere\CSPHeaders\View\CSPBackend:
   csp_config:
     report-only: true
 
-  # report-to: 'https://o4504115515686912.ingest.sentry.io/api/4504373260386304/security/?sentry_key=b2c30554689049048fdf0b5f45af84d4'
-  # report-uri: 'https://o4504115515686912.ingest.sentry.io/api/4504373260386304/security/?sentry_key=b2c30554689049048fdf0b5f45af84d4'
-
   # base-uri:
   #   allow: []
   #   self: true
@@ -114,9 +111,6 @@ Firesphere\CSPHeaders\View\CSPBackend:
   #   self: true
   #   allow:
   #     - 'browser.sentry-cdn.com'
-
-  #     - 'buzzsprout.com'
-  #     - 'www.buzzsprout.com'
 
   #     - 'connect.facebook.net'
 
@@ -217,9 +211,6 @@ Firesphere\CSPHeaders\View\CSPBackend:
   #   unsafe-eval: true
   #   allow:
   #     - 'browser.sentry-cdn.com'
-
-  #     - 'buzzsprout.com'
-  #     - 'www.buzzsprout.com'
 
   #     - 'connect.facebook.net'
 
