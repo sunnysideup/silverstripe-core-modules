@@ -171,11 +171,14 @@ class PruneProjectComposerRequirements extends BuildTask implements Flushable
             return $messages;
         }
 
-        $baseComposer['require'] = $require;
+        // Decode as objects (not arrays) so that empty objects such as "conflict": {}
+        // are written back as {} rather than [], which would break the composer schema.
+        $baseComposer = json_decode(file_get_contents($baseComposerPath));
+        $baseComposer->require = (object) $require;
         if ($requireDev === []) {
-            unset($baseComposer['require-dev']);
+            unset($baseComposer->{'require-dev'});
         } else {
-            $baseComposer['require-dev'] = $requireDev;
+            $baseComposer->{'require-dev'} = (object) $requireDev;
         }
 
         $jsonData = json_encode($baseComposer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
