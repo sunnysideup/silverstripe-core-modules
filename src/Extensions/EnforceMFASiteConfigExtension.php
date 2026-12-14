@@ -21,9 +21,11 @@ use SilverStripe\SiteConfig\SiteConfig;
 class EnforceMFASiteConfigExtension extends Extension
 {
     /**
-     * Date (Y-m-d) from which MFA is required, if nothing has been set yet.
+     * When MFA becomes required if nothing has been set yet.
+     * Anything strtotime() understands, relative to the time dev/build runs (e.g. '+2 months' or '2027-02-15').
+     * Empty to switch this off.
      */
-    private static string $default_mfa_required_from = '2027-02-15';
+    private static string $default_mfa_required_from = '+2 months';
 
     public function onRequireDefaultRecords()
     {
@@ -31,10 +33,12 @@ class EnforceMFASiteConfigExtension extends Extension
             return;
         }
 
-        $date = trim((string) $this->getOwner()->config()->get('default_mfa_required_from'));
-        if ($date === '') {
+        $setting = trim((string) $this->getOwner()->config()->get('default_mfa_required_from'));
+        $timestamp = $setting === '' ? false : strtotime($setting);
+        if ($timestamp === false) {
             return;
         }
+        $date = date('Y-m-d', $timestamp);
 
         // On a brand new database the default record is only created after this hook runs.
         SiteConfig::current_site_config();
