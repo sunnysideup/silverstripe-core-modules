@@ -38,6 +38,8 @@ composer require sunnysideup/core-modules
 - `Sunnysideup\CoreModules\Api\Security`: removes stale "Default Admin" members on flush / dev/build, so a database copied from another environment stays clean. Also holds the dev-site IP allow-list checks.
 - `CleanDefaultAdminMemberExtension`: runs that clean-up on `dev/build`.
 - `PruneProjectComposerRequirements` task: removes requirements from the project `composer.json` that are already installed by another package. Runs automatically on flush in dev mode.
+- `EnforceMFASiteConfigExtension`: on `dev/build` of test and live sites, if a `SiteConfig` does not require MFA yet, it sets `MFARequired` and (if empty) `MFAGracePeriodExpires` to `default_mfa_required_from` (default `2027-02-15`, change in YAML; empty disables). If MFA is already required, nothing changes. Dev sites are left alone. Registered in `_config/enforce-mfa.yml`.
+- `DefaultAdminEnforcementManager`: replaces the MFA module's `EnforcementManager` (via Injector, in `_config/enforce-mfa.yml`) so that on test and live sites the Default Admin must always register and use MFA straight away and cannot skip it, whatever the `SiteConfig` says. Dev sites, and sites with MFA disabled (`BYPASS_MFA`), are not affected.
 - `_config/csp.yml`: sensible default security headers (referrer policy, HSTS, SRI, nonces) for the CSP headers module. The CSP policy itself is off by default and report-only in dev.
 - `_config/default-admin.yml`: registers the default admin clean-up.
 

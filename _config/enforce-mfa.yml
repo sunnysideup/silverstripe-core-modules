@@ -1,0 +1,9 @@
+---
+Name: core-modules-enforce-mfa
+---
+SilverStripe\SiteConfig\SiteConfig:
+  extensions:
+    - Sunnysideup\CoreModules\Extensions\EnforceMFASiteConfigExtension
+SilverStripe\Core\Injector\Injector:
+  SilverStripe\MFA\Service\EnforcementManager:
+    class: Sunnysideup\CoreModules\Service\DefaultAdminEnforcementManager
