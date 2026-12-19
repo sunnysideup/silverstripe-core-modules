@@ -1,0 +1,8 @@
+---
+Name: ssuloginrecording
+---
+# Record every login attempt (password and one-time-code) in LoginAttempt.
+# Other code (e.g. an inactive-password clean-up) can rely on this as the login record,
+# instead of it being switched on by accident via the lock-out setting.
+SilverStripe\Security\Security:
+  login_recording: true
