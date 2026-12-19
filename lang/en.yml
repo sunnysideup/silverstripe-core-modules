@@ -1,3 +1,0 @@
-en:
-  SilverStripe\Security\MemberAuthenticator\MemberAuthenticator:
-    NoPassword: 'There is no password on this account. For security, passwords are removed when an account has not been used for a long time. Please use "I''ve lost my password" to set a new one, or log in with a one-time code.'
