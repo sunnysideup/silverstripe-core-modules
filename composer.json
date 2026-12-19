@@ -46,11 +46,7 @@
     "sunnysideup/silverstripe-garbage-collector": "5.x-dev",
     "silverstripe/lumberjack": "^2 || ^3.0",
     "sunnysideup/silverstripe-unused-file-report": "5.x-dev",
-    "silverstripe/hybridsessions": "^3",
-    "paragonie/constant_time_encoding": "^2 || ^3",
-    "silverstripe/mfa": "^5.0",
-    "silverstripe/totp-authenticator": "^5.0",
-    "silverstripe/securityreport": "*"
+    "sunnysideup/security-basics": "5.x-dev"
   },
   "require-dev": {
     "sunnysideup/core-modules-dev": "5.x-dev"
