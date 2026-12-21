@@ -123,6 +123,7 @@ composer require sunnysideup/core-modules
 | `sunnysideup/version-pruner` | Prunes version tables to keep the database small. |
 | `sunnysideup/silverstripe-garbage-collector` | Cleans out old records. |
 | `sunnysideup/silverstripe-unused-file-report` | Report of files that are probably not used. |
+| `sunnysideup/assets_overview` | File browser (administrators only) to find, merge and clean up files, in the database and on disk. |
 | `sunnysideup/resize-all-images` | Resizes oversized images in assets. |
 | `sunnysideup/permission_provider` | Sets up groups, roles and users in one go. |
 | `sunnysideup/sanitise-class-name` | Converts class names to hyphens and back, for use in URLs and CSS. |

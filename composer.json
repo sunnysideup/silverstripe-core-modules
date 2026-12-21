@@ -16,6 +16,7 @@
     "silverstripe/securityreport": "*",
     "silverstripe/spamprotection": "^5.0",
     "silverstripe/totp-authenticator": "^6.1",
+    "sunnysideup/assets_overview": "dev-main",
     "sunnysideup/avoid-child-deletion": "dev-main",
     "sunnysideup/basic-auth-better": "dev-main",
     "sunnysideup/branding": "dev-main",
