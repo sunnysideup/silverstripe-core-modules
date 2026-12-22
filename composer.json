@@ -33,7 +33,6 @@
     "sunnysideup/simple-template-caching": "5.x-dev",
     "sunnysideup/site-wide-search": "5.x-dev",
     "sunnysideup/test-email": "5.x-dev",
-    "sunnysideup/userforms-block-spam-with-keywords": "5.x-dev",
     "sunnysideup/version-pruner": "5.x-dev",
     "sunnysideup/export-all-from-modeladmin": "5.x-dev",
     "sunnysideup/yes-no-any-filter": "5.x-dev",
