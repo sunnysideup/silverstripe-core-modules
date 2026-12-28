@@ -47,6 +47,7 @@
     "sunnysideup/sitehost-cache-purge": "dev-main",
     "sunnysideup/test-email": "dev-main",
     "sunnysideup/version-pruner": "dev-main",
+    "sunnysideup/what-is-modified": "dev-main",
     "sunnysideup/yes-no-any-filter": "dev-main",
     "symbiote/silverstripe-gridfieldextensions": "^5.2",
     "undefinedoffset/silverstripe-nocaptcha": "^3.1",
