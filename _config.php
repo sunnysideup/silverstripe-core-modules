@@ -2,7 +2,6 @@
 
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Environment;
-use SilverStripe\HybridSessions\HybridSession;
 
 if (Director::isDev()) {
     // SS_ALLOW_AS_DEV_SITE=true (or 1) is for local development: no gate at all.
@@ -43,16 +42,5 @@ if (Director::isDev()) {
             '
                 Make sure to complete MFA Settings - add a SS_MFA_SECRET_KEY to your .env file'
         );
-    }
-    if (class_exists(HybridSession::class)) {
-        if (!Environment::getEnv('SS_SESSION_KEY')) {
-            user_error('
-                Make sure to complete HybridSession
-                Add SS_SESSION_KEY to your .env file.
-                Also see:  https://github.com/silverstripe/silverstripe-hybridsessions
-            ');
-        } else {
-            HybridSession::init(Environment::getEnv('SS_SESSION_KEY'));
-        }
     }
 }

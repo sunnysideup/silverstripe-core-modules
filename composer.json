@@ -7,7 +7,6 @@
     "firesphere/cspheaders": "^3.0",
     "paragonie/constant_time_encoding": "^2 || ^3",
     "silverstripe/htmleditor-tinymce": "^1.0",
-    "silverstripe/hybridsessions": "^4.0",
     "silverstripe/login-forms": "^6.2",
     "silverstripe/lumberjack": "^4.1",
     "silverstripe/mfa": "^6.0",

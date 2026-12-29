@@ -34,7 +34,7 @@ composer require sunnysideup/core-modules
 
 - `_config.php`:
   - **Non-live sites (dev mode):** visitors see "Site under urgent maintenance" unless `SS_ALLOW_AS_DEV_SITE` is `true` (no gate, for local machines) or lists their IP address. Localhost is always allowed, and the command line is never blocked.
-  - **Test and live sites:** when running `/dev/*` or the command line, it complains if `SS_MFA_SECRET_KEY` or `SS_SESSION_KEY` is missing from `.env`, and it starts `HybridSession` with `SS_SESSION_KEY`.
+  - **Test and live sites:** when running `/dev/*` or the command line, it complains if `SS_MFA_SECRET_KEY` is missing from `.env`.
 - `Sunnysideup\CoreModules\Api\Security`: removes stale "Default Admin" members on flush / dev/build, so a database copied from another environment stays clean. Also holds the dev-site IP allow-list checks.
 - `CleanDefaultAdminMemberExtension`: runs that clean-up on `dev/build`.
 - `PruneProjectComposerRequirements` task: removes requirements from the project `composer.json` that are already installed by another package. Runs automatically on flush in dev mode.
@@ -53,7 +53,6 @@ composer require sunnysideup/core-modules
 | `silverstripe/totp-authenticator` | Authenticator app (TOTP) method for MFA. |
 | `paragonie/constant_time_encoding` | Required by the TOTP / MFA code for safe encoding. |
 | `silverstripe/login-forms` | Templates for the CMS login screens. |
-| `silverstripe/hybridsessions` | Cookie / database sessions, so sessions work behind load balancers and survive deploys. Needs `SS_SESSION_KEY`. |
 | `silverstripe/securityreport` | Report of CMS users and their access. |
 | `lekoala/silverstripe-encrypt` | Encrypted database fields and files (CipherSweet) for sensitive data. |
 | `silverstripe/spamprotection` | Common API for spam protection on forms. |
@@ -141,7 +140,6 @@ Add these to `.env` as needed:
 | `SS_ALLOW_AS_DEV_SITE` | Dev mode only: `true` for no gate, or a comma separated list of allowed IP addresses. |
 | `SS_IS_LOCAL_MACHINE` | Set to `true` on a local development machine only. |
 | `SS_MFA_SECRET_KEY` | Required for MFA. |
-| `SS_SESSION_KEY` | Required for hybrid sessions. |
 
 Default security headers are in `_config/csp.yml`. Override them in `app/_config`.
 
