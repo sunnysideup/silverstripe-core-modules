@@ -57,7 +57,8 @@
     "sunnysideup/dataobjectsorter": "dev-main",
     "sunnysideup/model-admin-many-tabs": "dev-main",
     "sunnysideup/webpack_requirements_backend": "dev-main",
-    "lekoala/silverstripe-encrypt": "^5.0"
+    "lekoala/silverstripe-encrypt": "^5.0",
+    "sunnysideup/composer-audit-alert": "dev-main"
   },
   "require-dev": {
     "sunnysideup/core-modules-dev": "dev-main"
